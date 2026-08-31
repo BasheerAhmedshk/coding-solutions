@@ -137,3 +137,10 @@ src/
 ├── popup/               status, toggle, manual sync, retry
 └── shared/              types, defaults, storage
 ```
+
+## Synced Problems
+
+| Platform | Problem | Difficulty / Category | Date | Link |
+|---|---|---|---|---|
+<!-- codesync:hackerrank:py-hello-world -->
+| hackerrank | Say "Hello, World!" With Python | challenges | 2026-08-31 | [Solution](hackerrank/challenges/py-hello-world/) |
