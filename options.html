@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CodeSync Settings</title></head>
+  <body>
+    <main class="options-shell">
+      <header class="options-header"><div><span class="eyebrow">Browser extension</span><h1>CodeSync Settings</h1><p>Connect one GitHub repository and choose how accepted solutions are saved.</p></div><div class="logo-mark">CS</div></header>
+      <section class="panel">
+        <div class="panel-heading"><div><h2>GitHub connection</h2><p>The token stays in <code>chrome.storage.local</code> on this browser profile.</p></div><span class="required">Required</span></div>
+        <div class="field full"><label for="token">Fine-grained personal access token</label><div class="input-action"><input id="token" type="password" autocomplete="off" placeholder="github_pat_…"><button id="toggleToken" type="button" class="secondary compact">Show</button></div><small>Repository access: only your solutions repo. Permission: Contents → Read and write.</small></div>
+        <div class="grid-2"><div class="field"><label for="owner">Owner</label><input id="owner" placeholder="your-github-username"></div><div class="field"><label for="repo">Repository</label><input id="repo" placeholder="coding-solutions"></div></div>
+        <div class="field"><label for="branch">Branch</label><input id="branch" value="main"></div>
+        <div class="button-row"><button id="save" class="primary">Save settings</button><button id="test" class="secondary">Test connection</button><span id="connectionResult" class="result"></span></div>
+      </section>
+      <section class="panel">
+        <div class="panel-heading"><div><h2>Sync behavior</h2><p>Control automation and repeat submissions.</p></div></div>
+        <label class="check-row"><input id="autoSync" type="checkbox"><span><strong>Automatic sync</strong><small>Commit immediately after an Accepted verdict is detected.</small></span></label>
+        <div class="field"><label for="duplicateMode">When a solution already exists</label><select id="duplicateMode"><option value="overwrite">Overwrite the existing solution</option><option value="skip">Skip the submission</option><option value="keep-both">Keep both with a timestamp</option></select></div>
+      </section>
+      <section class="panel">
+        <div class="panel-heading"><div><h2>Platforms</h2><p>Disable an adapter without turning off the whole extension.</p></div></div>
+        <div class="platform-grid"><label class="platform-card"><input id="leetcode" type="checkbox"><span><strong>LeetCode</strong><small>leetcode.com</small></span></label><label class="platform-card"><input id="hackerrank" type="checkbox"><span><strong>HackerRank</strong><small>hackerrank.com</small></span></label><label class="platform-card"><input id="hackerearth" type="checkbox"><span><strong>HackerEarth</strong><small>hackerearth.com</small></span></label></div>
+      </section>
+      <section class="panel">
+        <div class="panel-heading"><div><h2>Language extensions</h2><p>Edit the JSON map when a platform returns a different language name.</p></div></div>
+        <textarea id="extensionMap" class="code-input" spellcheck="false"></textarea>
+      </section>
+      <section class="panel">
+        <div class="panel-heading"><div><h2>Backup</h2><p>Export or import settings. The token is excluded unless you explicitly include it.</p></div></div>
+        <label class="inline-check"><input id="includeToken" type="checkbox"> Include GitHub token in export</label>
+        <div class="button-row"><button id="exportSettings" class="secondary">Export JSON</button><button id="importSettings" class="secondary">Import JSON</button><input id="importFile" type="file" accept="application/json" hidden></div>
+      </section>
+      <p id="saveResult" class="save-result"></p>
+    </main>
+    <script type="module" src="/src/options/options.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CodeSync</title></head>
+  <body class="popup-body">
+    <main class="popup-shell">
+      <header class="brand-row"><div><h1>CodeSync</h1><p>Accepted → GitHub</p></div><label class="switch"><input id="enabled" type="checkbox"><span></span></label></header>
+      <section id="statusCard" class="status-card idle">
+        <div class="status-line"><span id="statusDot" class="dot"></span><strong id="statusTitle">Ready</strong></div>
+        <p id="statusMessage">Waiting for an accepted submission.</p>
+        <a id="statusLink" class="hidden" href="#" target="_blank" rel="noreferrer">Open on GitHub ↗</a>
+      </section>
+      <section class="metric"><span>Synced today</span><strong id="todayCount">0</strong></section>
+      <button id="syncNow" class="primary">Sync current page</button>
+      <section id="queueSection" class="queue hidden"><div class="section-title"><span>Pending / failed</span><span id="queueCount"></span></div><div id="queueList"></div></section>
+      <p id="actionMessage" class="action-message"></p>
+      <footer><button id="options" class="link-button">Settings</button><span>v1.0.0</span></footer>
+    </main>
+    <script type="module" src="/src/popup/popup.ts"></script>
+  </body>
+</html>
